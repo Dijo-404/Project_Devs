@@ -16,9 +16,9 @@ The system processes drone imagery through a multi-stage pipeline:
 
 ```mermaid
 graph TD
-    A[Input Drone Imagery] --> B[Structure from Motion (SfM)]
+    A[Input Drone Imagery] --> B["Structure from Motion (SfM)"]
     B --> C[Sparse Point Cloud Generation]
-    C --> D[Multi-View Stereo (AA-RMVSNet)]
+    C --> D["Multi-View Stereo (AA-RMVSNet)"]
     D --> E[Depth Map Estimation]
     E --> F[Point Cloud Fusion]
     F --> G[3D Site Model]
