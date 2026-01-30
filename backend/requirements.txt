@@ -1,0 +1,6 @@
+torch
+torchvision
+opencv-python
+plyfile
+tensorboardx
+numpy

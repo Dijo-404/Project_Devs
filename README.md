@@ -1,73 +1,64 @@
-# Welcome to your Lovable project
+# Automated Construction Progress Monitoring
 
-## Project info
+This project allows for automated monitoring of construction sites using drone photogrammetry and 3D reconstruction.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+## Features
 
-## How can I edit this code?
+- **3D Site Model**: View current and previous scans of the construction site.
+- **Progress Monitoring**: Track overall completion against the planned schedule.
+- **Heatmaps**: Visualize construction activity zones.
+- **Automated Alerts**: Receive notifications for delays or issues.
 
-There are several ways of editing your application.
+## Project Structure
 
-**Use Lovable**
+- `src/`: React frontend application.
+- `models/`: Directory for pretrained models.
+    - `aa_rmvsnet.pth`: 3D reconstruction model.
+    - `crack_detection_model.pth`: Crack detection model.
+- `backend/`: Python scripts for 3D building reconstruction (AA-RMVSNet).
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+## Getting Started
 
-Changes made via Lovable will be committed automatically to this repo.
+### Frontend
 
-**Use your preferred IDE**
+1.  Install dependencies:
+    ```sh
+    npm install
+    ```
+2.  Run the development server:
+    ```sh
+    npm run dev
+    ```
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+### Backend (3D Reconstruction)
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+To use the 3D reconstruction features, you will need a Python environment (Python 3.6+ recommended).
 
-Follow these steps:
+1.  **Install Dependencies**:
+    It is recommended to use a virtual environment or Conda.
+    ```sh
+    # Example using pip
+    pip install torch torchvision opencv-python plyfile tensorboardx numpy
+    
+    # Or using Conda (recommended for older CUDA versions)
+    # conda install pytorch==1.1.0 torchvision==0.3.0 cudatoolkit=10.0 -c pytorch
+    # conda install -c conda-forge py-opencv plyfile tensorboardx
+    ```
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+2.  **Run the Reconstruction**:
+    Navigate to the `backend` directory and run the evaluation script.
+    ```sh
+    cd backend
+    python eval.py --testpath <your_data_path> --outdir <output_path> --loadckpt ../models/aa_rmvsnet.pth
+    ```
+    
+    *Note: The reconstruction model (AA-RMVSNet) requires a CUDA-capable GPU for optimal performance.*
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+## Technologies
 
-# Step 3: Install the necessary dependencies.
-npm i
+- **Frontend**: React, Vite, Tailwind CSS, Three.js (via react-three-fiber).
+- **Backend**: Python, PyTorch (AA-RMVSNet).
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
+## License
 
-**Edit a file directly in GitHub**
-
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+[License Information]

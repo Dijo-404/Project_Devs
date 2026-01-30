@@ -14,7 +14,7 @@ export function DashboardFooter() {
 
           <div className="flex items-center gap-2 text-muted-foreground text-sm">
             <Info className="w-4 h-4" />
-            <span>Demo dashboard – data is simulated</span>
+            <span>Automated Construction Monitoring System v1.0</span>
           </div>
         </div>
       </div>
